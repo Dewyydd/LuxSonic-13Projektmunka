@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import "./App.css";
 
 function Footer() {
@@ -8,11 +9,11 @@ function Footer() {
         <div className="footerOszlopok">
           <div>
             <h2>Oldalak</h2>
-            <a href="#">Főoldal</a>
-            <a href="#">Eszközkatalógus</a>
-            <a href="#">Rendelés</a>
-            <a href="#">Galéria</a>
-            <a href="#">Profil</a>
+            <a><Link to="/">Főoldal</Link></a>
+            <a><Link to="/katalogus">Eszközkatalógus</Link></a>
+            <a><Link to="/rendeles">Rendelés</Link></a>
+            <a><Link to="/galeria">Galéria</Link></a>
+            <a><Link to="/profil">Profil</Link></a>
           </div>
           <div>
             <h2>Ügyfélszolgálat</h2>

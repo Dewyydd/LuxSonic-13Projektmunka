@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
+
 import "./App.css";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
-import Header from "./Header";
+import MainHeader from "./MainHeader";
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -17,7 +18,7 @@ function App() {
         className={menuOpen ? "menuOverlayVisible" : "menuOverlayInvisible"}
       >
         <Navbar closeMenu={() => setMenuOpen(false)} />
-        <Header openMenu={() => setMenuOpen(true)} />
+        <MainHeader openMenu={() => setMenuOpen(true)} />
         <div id="menuOverlay" onClick={() => setMenuOpen(false)}></div>
         <main>
           <section id="underNavImg">
@@ -44,7 +45,7 @@ function App() {
             <div className="tileGrid">
               <a href="#" className="tile tileA">
                 <div className="tileImg">
-                  <img src="" />
+                  <img src="images/DSC1285.JPG" />
                 </div>
                 <div className="tileFelirat">
                   <h3>Eszközkatalógus</h3>

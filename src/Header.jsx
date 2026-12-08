@@ -4,7 +4,7 @@ import "./App.css";
 function Header({ openMenu }) {
   const [hover, setHover] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [waiting, setWaiting] = useState(false); // stay white until the height transition ends
+  const [waiting, setWaiting] = useState(false);
   const [showTop, setShowTop] = useState(false);
   const wasScrolled = useRef(false);
 
@@ -32,7 +32,7 @@ function Header({ openMenu }) {
       <header>
         <nav
           id="mainNav"
-          className={`${scrolled ? "scrolledNav" : ""} ${inverted ? "invertedNav" : ""}`}
+          className={`${scrolled ? "scrolledNav" : ""} invertedNav`}
           onMouseEnter={() => setHover(true)}
           onMouseLeave={() => setHover(false)}
           onTransitionEnd={endHeight}

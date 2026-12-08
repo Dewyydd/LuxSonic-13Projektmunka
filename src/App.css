@@ -86,11 +86,13 @@ button {
 
 #backToTop svg {
   opacity: 0;
+  display: none;
   transition: opacity 0.35s ease;
 }
 
 #backToTop.visibleTopButton,
 #backToTop.visibleTopButton svg {
+    display: block;
   opacity: 1;
 }
 
@@ -240,13 +242,16 @@ button {
   display: none;
 }
 
+#mainNav.invertedNav svg { fill: black; }
+#mainNav.invertedNav #websiteTitle { color: black; }
+
 #underNavImg {
   position: relative;
   height: 80vh;
   display: flex;
   align-items: flex-end;
   background-color: #2a2a2a;
-  background-image: url(../images/DSC1284.JPG);
+  background-image: url(./assets/images/DSC1284.JPG);
   background-position: top;
   background-size: cover;
   background-repeat: no-repeat;

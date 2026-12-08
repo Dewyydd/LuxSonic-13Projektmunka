@@ -118,6 +118,7 @@ function Header({ openMenu }) {
         type="button"
         id="backToTop"
         className={showTop ? "visibleTopButton" : ""}
+        disabled={!showTop}
         onClick={() => window.scrollTo(0, 0)}
       >
         <svg

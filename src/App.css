@@ -80,20 +80,20 @@ button {
   padding: 0.35%;
   bottom: 2%;
   right: 1.75%;
+  cursor: default;
 
   transition: opacity 0.35s ease;
 }
 
 #backToTop svg {
   opacity: 0;
-  display: none;
   transition: opacity 0.35s ease;
 }
 
 #backToTop.visibleTopButton,
 #backToTop.visibleTopButton svg {
-    display: block;
   opacity: 1;
+  cursor: pointer;
 }
 
 #closeNav {

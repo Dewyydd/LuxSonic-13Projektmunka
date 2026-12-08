@@ -10,7 +10,7 @@ function Katalogus() {
   }, [menuOpen]);
 
   return (
-      <main style={{ height: "100vh" }}></main>
+      <main style={{ height: "100vh", backgroundColor: "#3e5163" }}></main>
   );
 }
 

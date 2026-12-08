@@ -11,7 +11,7 @@ function Gallery() {
   }, [menuOpen]);
 
   return (
-      <main style={{ height: "100vh" }}></main>
+      <main style={{ height: "100vh", backgroundColor: "#633e3e" }}></main>
   );
 }
 

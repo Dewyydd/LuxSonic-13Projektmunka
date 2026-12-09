@@ -24,6 +24,15 @@ function AppContent() {
     document.body.style.overflow = menuOpen ? "hidden" : "";
   }, [menuOpen]);
 
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
+    setMenuOpen(false);
+  }, [location.pathname]);
+
   return (
     <div className={menuOpen ? "menuOverlayVisible" : "menuOverlayInvisible"}>
       <Navbar closeMenu={() => setMenuOpen(false)} />

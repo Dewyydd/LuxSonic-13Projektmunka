@@ -501,8 +501,16 @@ footer {
 }
 .featureImg {
   min-height: 70vh;
+  max-height: 600px;
   background: linear-gradient(160deg, #b5715a, #6e3b2c);
 }
+.featureImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 .featureText {
   display: flex;
   flex-direction: column;

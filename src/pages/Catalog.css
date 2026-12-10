@@ -1,0 +1,92 @@
+.CatalogMain {
+  padding-top: 175px;
+  padding-bottom: 50px;
+  background-color: #3e5163;
+  gap: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.MenuBar {
+  width: 85%;
+  height: 6vh;
+  min-height: 50px;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.MenuBar > div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+  border-radius: 5px;
+}
+
+.SearchBar {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+.SearchBar input {
+  font-size: 1.2rem;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 5px;
+  outline: none;
+  padding-left: 10px;
+  box-sizing: border-box;
+}
+
+.TileGrid,
+.ListGrid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+}
+
+.TileGrid button,
+.ListGrid button {
+  justify-content: center;
+  align-items: center;
+}
+
+.TileGrid svg,
+.ListGrid svg {
+  width: 90%;
+  height: 90%;
+}
+
+.CatalogContent {
+  width: 85%;
+  gap: 25px;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  grid-template-columns: 1fr;
+}
+
+.TileGridContent {
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+.CatalogItem {
+  background-color: white;
+  border-radius: 5px;
+  height: 175px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .MenuBar {
+    width: 90%;
+  }
+}

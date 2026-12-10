@@ -1,23 +1,23 @@
 import { useEffect, useState } from "react";
 import "../App.css";
-import "./Gallery.css";
+import "./Catalog.css";
 
 function Katalogus() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [selectedPhoto, setSelectedPhoto] = useState(null);
+  const [tGrid, setTGrid] = useState(false);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
   }, [menuOpen]);
 
   return (
-    <main className="GalleryMain">
+    <main className="CatalogMain">
       <div className="MenuBar">
-        <div className="SearcBar">
+        <div className="SearchBar">
           <input type="text" placeholder="Keresés" />
         </div>
         <div className="TileGrid">
-          <button>
+          <button onClick={() => setTGrid(true)}>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="32"
@@ -31,7 +31,7 @@ function Katalogus() {
           </button>
         </div>
         <div className="ListGrid">
-          <button>
+          <button onClick={() => setTGrid(false)}>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="32"
@@ -47,6 +47,18 @@ function Katalogus() {
             </svg>
           </button>
         </div>
+      </div>
+
+      <div className={`${tGrid ? "TileGridContent" : ""} CatalogContent`}>
+        <h1 className="CatalogItem">Katalógus</h1>
+        <h1 className="CatalogItem">Katalógus</h1>
+        <h1 className="CatalogItem">Katalógus</h1>
+        <h1 className="CatalogItem">Katalógus</h1>
+
+        <h1 className="CatalogItem">Katalógus</h1>
+        <h1 className="CatalogItem">Katalógus</h1>
+        <h1 className="CatalogItem">Katalógus</h1>
+        <h1 className="CatalogItem">Katalógus</h1>
       </div>
     </main>
   );

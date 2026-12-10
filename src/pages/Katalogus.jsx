@@ -2,24 +2,157 @@ import { useEffect, useState } from "react";
 import "../App.css";
 import "./Catalog.css";
 
-function CatalogItemComponent(props) {
+const catalogItems = [
+  {
+    id: 1,
+    categoryId: 1,
+    category: "Hangfalak",
+    name: "JBL EON715 aktív PA hangfal",
+    description:
+      "15 colos, 1300 W-os aktív hangfal beépített DSP-vel és Bluetooth vezérléssel. Ideális élő zenéhez, rendezvényekhez és mobil DJ-szettekhez.",
+    imageUrl:
+      "https://images.pexels.com/photos/1763075/pexels-photo-1763075.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    dailyRate: 12000,
+    metaLabel: "12 000 Ft / nap",
+    serialNumber: 1004821,
+  },
+  {
+    id: 2,
+    categoryId: 2,
+    category: "Keverőpultok",
+    name: "Allen & Heath Qu-16 digitális keverő",
+    description:
+      "16 mono és 3 sztereó csatornás digitális keverőpult motorizált faderekkel, beépített effektekkel és USB felvételi lehetőséggel.",
+    imageUrl:
+      "https://images.pexels.com/photos/164938/pexels-photo-164938.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    dailyRate: 18500,
+    metaLabel: "18 500 Ft / nap",
+    serialNumber: 2049183,
+  },
+  {
+    id: 3,
+    categoryId: 3,
+    category: "Mikrofonok",
+    name: "Shure SM58-LCE dinamikus énekmikrofon",
+    description:
+      "Kardioid karakterisztikájú, strapabíró ipari standard dinamikus mikrofon élő énekhez, beszédhangosításhoz és próbatermi használatra.",
+    imageUrl:
+      "https://images.pexels.com/photos/270288/pexels-photo-270288.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    dailyRate: 2500,
+    metaLabel: "2 500 Ft / nap",
+    serialNumber: 3098112,
+  },
+  {
+    id: 4,
+    categoryId: 1,
+    category: "Hangfalak",
+    name: "QSC KS118 aktív mélyláda",
+    description:
+      "18 colos, 3600 W-os nagy teljesítményű aktív mélynyomó láda mély, feszes basszusátvitellel koncertekhez és szabadtéri eseményekhez.",
+    imageUrl:
+      "https://images.pexels.com/photos/1190297/pexels-photo-1190297.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    dailyRate: 16000,
+    metaLabel: "16 000 Ft / nap",
+    serialNumber: 1087340,
+  },
+  {
+    id: 5,
+    categoryId: 4,
+    category: "Vezeték nélküli rendszerek",
+    name: "Sennheiser EW-DX 835-S vezeték nélküli szett",
+    description:
+      "Digitális UHF kézi mikrofonrendszer alacsony késleltetéssel, tiszta hangzással és stabil kapcsolattal konferenciákhoz és fellépésekhez.",
+    imageUrl:
+      "https://images.pexels.com/photos/167092/pexels-photo-167092.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    dailyRate: 9500,
+    metaLabel: "9 500 Ft / nap",
+    serialNumber: 4012559,
+  },
+  {
+    id: 6,
+    categoryId: 5,
+    category: "Színpadi monitorok",
+    name: "d&b audiotechnik M4 színpadi monitor",
+    description:
+      "Alacsony profilú, nagy hangnyomású színpadi monitorláda zenészek és előadók pontos önellenőrzéséhez zajos színpadi környezetben.",
+    imageUrl:
+      "https://images.pexels.com/photos/2102587/pexels-photo-2102587.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    dailyRate: 11000,
+    metaLabel: "11 000 Ft / nap",
+    serialNumber: 5021894,
+  },
+  {
+    id: 7,
+    categoryId: 3,
+    category: "Mikrofonok",
+    name: "Neumann KM 184 kondenzátor hangszer-mikrofon",
+    description:
+      "Kis membrános kardioid kondenzátor mikrofon akusztikus hangszerekhez, fúvósokhoz, kórusokhoz és precíz terem- vagy overhead felvételekhez.",
+    imageUrl:
+      "https://images.pexels.com/photos/164821/pexels-photo-164821.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    dailyRate: 6500,
+    metaLabel: "6 500 Ft / nap",
+    serialNumber: 3154028,
+  },
+  {
+    id: 8,
+    categoryId: 2,
+    category: "Keverőpultok",
+    name: "Yamaha QL1 digitális keverőpult",
+    description:
+      "Kompakt, rackbe is szerelhető digitális keverőpult Dante hálózati támogatással, 32 mono csatornával és érintőképernyős vezérléssel.",
+    imageUrl:
+      "https://images.pexels.com/photos/4571219/pexels-photo-4571219.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    dailyRate: 24000,
+    metaLabel: "24 000 Ft / nap",
+    serialNumber: 2198405,
+  },
+  {
+    id: 9,
+    categoryId: 6,
+    category: "Kábelezés és állványok",
+    name: "K&M mikrofon- és hangfalállvány szett (6 db)",
+    description:
+      "Stabil, professzionális König & Meyer gémkaros mikrofonállványok és hangfalállványok hordtáskával a gyors és biztonságos telepítéshez.",
+    imageUrl:
+      "https://images.pexels.com/photos/144429/pexels-photo-144429.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    dailyRate: 4500,
+    metaLabel: "4 500 Ft / nap",
+    serialNumber: 6003192,
+  },
+  {
+    id: 10,
+    categoryId: 4,
+    category: "Vezeték nélküli rendszerek",
+    name: "Shure PSM300 in-ear fülmonitor rendszer",
+    description:
+      "24 bites digitális jelfeldolgozású vezeték nélküli fülmonitor (IEM) szett sztereó vagy MixMode üzemmóddal zenekari színpadi munkához.",
+    imageUrl:
+      "https://images.pexels.com/photos/1389429/pexels-photo-1389429.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    dailyRate: 8500,
+    metaLabel: "8 500 Ft / nap",
+    serialNumber: 4099712,
+  },
+];
+
+function CatalogItem(props) {
   return (
     <article className="CatalogItem">
       <div className="CatalogMedia">
-        <img src={props} alt={props} />
+        <img src={props.imageUrl} alt={props.name} />
       </div>
 
       <div className="CatalogBody">
         <div className="CatalogHeader">
-          <span className="CatalogBadge">{props}</span>
-          <h2 className="CatalogTitle">{props}</h2>
+          <span className="CatalogBadge">{props.category}</span>
+          <h2 className="CatalogTitle">{props.name}</h2>
         </div>
 
-        <p className="CatalogDescription">{props}</p>
+        <p className="CatalogDescription">{props.description}</p>
       </div>
 
       <div className="CatalogFooter">
-        <span className="CatalogMeta">{props}</span>
+        <span className="CatalogMeta">{props.metaLabel}</span>
         <button type="button" className="CatalogAction">
           BŐVEBBEN
         </button>
@@ -100,6 +233,17 @@ function Katalogus() {
             image={}
           />
         */}
+
+        {catalogItems.map((item) => (
+          <CatalogItem
+            key={item.id}
+            imageUrl={item.imageUrl}
+            name={item.name}
+            category={item.category}
+            description={item.description}
+            metaLabel={item.metaLabel}
+          />
+        ))}
       </div>
     </main>
   );

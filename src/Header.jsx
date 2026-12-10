@@ -53,7 +53,7 @@ function Header({ openMenu }) {
                 />
               </svg>
             </button>
-            <a href="#" id="websiteTitle">
+            <a id="websiteTitle" onClick={() => window.scrollTo(0, 0)}>
               LuxSonic
               <span className={scrolled ? "scrolledNav" : ""}>
                 Sound & Light

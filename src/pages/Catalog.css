@@ -6,6 +6,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-height: 100vh;
+  box-sizing: border-box;
 }
 
 .MenuBar {
@@ -23,7 +25,7 @@
   justify-content: center;
   align-items: center;
   background-color: white;
-  border-radius: 5px;
+  border: 1px solid var(--ink);
 }
 
 .SearchBar {
@@ -32,15 +34,34 @@
   height: 100%;
 }
 
-.SearchBar input {
-  font-size: 1.2rem;
+.SearchBarInner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  gap: 15px;
   width: 100%;
   height: 100%;
-  border: none;
-  border-radius: 5px;
-  outline: none;
-  padding-left: 10px;
   box-sizing: border-box;
+}
+
+.SearchBarInner input {
+  flex: 1;
+  width: 90%;
+  min-width: 0;
+  height: 100%;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 300;
+  border: none;
+  outline: none;
+  background: none;
+  box-sizing: border-box;
+}
+
+.MenuBar > .SearchBar:focus-within {
+  outline: 2px solid var(--ink);
 }
 
 .TileGrid,
@@ -55,22 +76,27 @@
 
 .TileGrid button,
 .ListGrid button {
+  display: flex;
   justify-content: center;
   align-items: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
 }
 
 .TileGrid svg,
 .ListGrid svg {
-  width: 90%;
-  height: 90%;
+  width: 65%;
+  height: 65%;
 }
 
 .CatalogContent {
   width: 85%;
-  gap: 25px;
+  gap: 8px;
   display: grid;
-  align-items: center;
-  justify-items: center;
+  align-items: stretch;
   grid-template-columns: 1fr;
 }
 
@@ -80,13 +106,181 @@
 
 .CatalogItem {
   background-color: white;
-  border-radius: 5px;
-  height: 175px;
+  color: var(--ink);
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
   width: 100%;
+  min-height: 150px;
+  box-sizing: border-box;
+}
+
+.CatalogItem:hover {
+  background-color: #eeece8;
+}
+
+.CatalogMedia {
+  width: 220px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #ffffff, #c4c4c4);
+  overflow: hidden;
+}
+
+.CatalogMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.CatalogBody {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.CatalogHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.CatalogBadge {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+
+.CatalogTitle {
+  margin: 0;
+  font-family: "Doppio One";
+  font-weight: 400;
+  font-size: 1.4rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.CatalogDescription {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.CatalogFooter {
+  padding: 16px 20px;
+  border-left: 1px solid #d3cfc8;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.CatalogMeta {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.CatalogItem:hover .CatalogMedia img {
+  transform: scale(1.04);
+}
+
+.CatalogAction {
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--ink);
+  padding: 10px 20px;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.CatalogAction:hover {
+  background-color: var(--ink);
+  color: white;
+}
+
+.TileGridContent .CatalogItem {
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.TileGridContent .CatalogMedia {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+}
+
+.TileGridContent .CatalogBody {
+  justify-content: flex-start;
+  padding: 14px 16px;
+}
+
+.TileGridContent .CatalogFooter {
+  margin-top: auto;
+  border-left: none;
+  border-top: 1px solid #d3cfc8;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+}
+
+@media (max-width: 1100px) {
+  .TileGridContent {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 @media (max-width: 768px) {
   .MenuBar {
     width: 90%;
+  }
+
+  .CatalogContent {
+    width: 90%;
+  }
+
+  .TileGridContent {
+    grid-template-columns: 1fr;
+  }
+
+  .CatalogContent:not(.TileGridContent) .CatalogItem {
+    flex-direction: column;
+  }
+
+  .CatalogContent:not(.TileGridContent) .CatalogMedia {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+
+  .CatalogContent:not(.TileGridContent) .CatalogFooter {
+    border-left: none;
+    border-top: 1px solid #d3cfc8;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
   }
 }

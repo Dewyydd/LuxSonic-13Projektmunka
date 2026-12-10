@@ -2,6 +2,32 @@ import { useEffect, useState } from "react";
 import "../App.css";
 import "./Catalog.css";
 
+function CatalogItemComponent(props) {
+  return (
+    <article className="CatalogItem">
+      <div className="CatalogMedia">
+        <img src={props} alt={props} />
+      </div>
+
+      <div className="CatalogBody">
+        <div className="CatalogHeader">
+          <span className="CatalogBadge">{props}</span>
+          <h2 className="CatalogTitle">{props}</h2>
+        </div>
+
+        <p className="CatalogDescription">{props}</p>
+      </div>
+
+      <div className="CatalogFooter">
+        <span className="CatalogMeta">{props}</span>
+        <button type="button" className="CatalogAction">
+          BŐVEBBEN
+        </button>
+      </div>
+    </article>
+  );
+}
+
 function Katalogus() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [tGrid, setTGrid] = useState(false);
@@ -14,7 +40,21 @@ function Katalogus() {
     <main className="CatalogMain">
       <div className="MenuBar">
         <div className="SearchBar">
-          <input type="text" placeholder="Keresés" />
+          <div className="SearchBarInner">
+            <input type="text" placeholder="Keresés" />
+            <button>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="currentColor"
+                class="bi bi-search"
+                viewBox="0 0 16 16"
+              >
+                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+              </svg>
+            </button>
+          </div>
         </div>
         <div className="TileGrid">
           <button onClick={() => setTGrid(true)}>
@@ -50,15 +90,16 @@ function Katalogus() {
       </div>
 
       <div className={`${tGrid ? "TileGridContent" : ""} CatalogContent`}>
-        <h1 className="CatalogItem">Katalógus</h1>
-        <h1 className="CatalogItem">Katalógus</h1>
-        <h1 className="CatalogItem">Katalógus</h1>
-        <h1 className="CatalogItem">Katalógus</h1>
-
-        <h1 className="CatalogItem">Katalógus</h1>
-        <h1 className="CatalogItem">Katalógus</h1>
-        <h1 className="CatalogItem">Katalógus</h1>
-        <h1 className="CatalogItem">Katalógus</h1>
+        {/*
+          <CatalogItemComponent
+            key={}
+            name={}
+            category={}
+            description={}
+            meta={}
+            image={}
+          />
+        */}
       </div>
     </main>
   );

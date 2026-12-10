@@ -9,12 +9,12 @@ export default function Home() {
             Profi felszerelés, amikor szükséged van rá.
           </h1>
           <div className="underNavGombok">
-            <Link to="/katalogus" className="gomb gombLight">
+            <a href="#katalogus" className="gomb gombLight">
               Eszközkatalógus
-            </Link>
-            <Link to="/rendeles" className="gomb gombLight">
+            </a>
+            <a href="#rendeles" className="gomb gombLight">
               Bérlés
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -24,7 +24,7 @@ export default function Home() {
           <h2>Fedezd fel az oldalunkat</h2>
         </div>
 
-        <div className="tileGrid">
+        <div className="tileGrid" id="katalogus">
           <Link to="/katalogus" className="tile tileA">
             <div className="tileImg">
               <img src="images/DSC1285.JPG" alt="Eszközkatalógus" />
@@ -51,7 +51,7 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="feature">
+        <div className="feature" id="rendeles">
           <div className="featureImg">
             <img src="images/DSC1285.JPG" alt="Bérlés" />
           </div>

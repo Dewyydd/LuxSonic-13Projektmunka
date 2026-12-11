@@ -223,17 +223,6 @@ function Katalogus() {
       </div>
 
       <div className={`${tGrid ? "TileGridContent" : ""} CatalogContent`}>
-        {/*
-          <CatalogItemComponent
-            key={}
-            name={}
-            category={}
-            description={}
-            meta={}
-            image={}
-          />
-        */}
-
         {catalogItems.map((item) => (
           <CatalogItem
             key={item.id}

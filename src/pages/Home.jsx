@@ -41,7 +41,7 @@ export default function Home() {
 
           <Link to="/galeria" className="tile tileB">
             <div className="tileImg">
-              <img src="images/DSC1285.JPG" alt="Galéria" />
+              <img src="images/DSC1336.JPG" alt="Galéria" />
             </div>
             <div className="tileFelirat">
               <h3>Galéria</h3>
@@ -53,7 +53,7 @@ export default function Home() {
 
         <div className="feature" id="rendeles">
           <div className="featureImg">
-            <img src="images/DSC1285.JPG" alt="Bérlés" />
+            <img src="images/DSC1297.JPG" alt="Bérlés" />
           </div>
           <div className="featureText">
             <p className="kisSzoveg">Bérlés</p>

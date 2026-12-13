@@ -267,6 +267,15 @@
     width: 90%;
   }
 
+  .SearchBarInner {
+    width: 100%;
+  }
+
+  .MenuBar > div.ListGrid,
+  .MenuBar > div.TileGrid {
+    display: none;
+  }
+
   .CatalogContent {
     width: 90%;
   }
@@ -277,6 +286,23 @@
 
   .CatalogContent:not(.TileGridContent) .CatalogItem {
     flex-direction: column;
+    min-height: 100%;
+    height: auto;
+  }
+
+  .CatalogContent:not(.TileGridContent) .CatalogBody {
+    justify-content: flex-start;
+    padding: 14px 16px;
+  }
+
+  .CatalogContent:not(.TileGridContent) .CatalogFooter {
+    margin-top: auto;
+    border-left: none;
+    border-top: 1px solid #d3cfc8;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
   }
 
   .CatalogContent:not(.TileGridContent) .CatalogMedia {
@@ -284,13 +310,5 @@
     height: auto;
     aspect-ratio: 16 / 10;
     align-self: stretch;
-  }
-
-  .CatalogContent:not(.TileGridContent) .CatalogFooter {
-    border-left: none;
-    border-top: 1px solid #d3cfc8;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
   }
 }

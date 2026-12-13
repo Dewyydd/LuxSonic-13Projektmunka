@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import "./App.css";
 
 function Header({ openMenu }) {
@@ -53,12 +54,12 @@ function Header({ openMenu }) {
                 />
               </svg>
             </button>
-            <a id="websiteTitle" onClick={() => window.scrollTo(0, 0)}>
+            <Link to="/" id="websiteTitle">
               LuxSonic
               <span className={scrolled ? "scrolledNav" : ""}>
                 Sound & Light
               </span>
-            </a>
+            </Link>
             <a href="#" id="profileIcon">
               <svg
                 xmlns="http://www.w3.org/2000/svg"

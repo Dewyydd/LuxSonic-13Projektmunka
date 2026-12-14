@@ -171,6 +171,11 @@ function Katalogus() {
 
   return (
     <main className="CatalogMain">
+      <header className="CatalogHeader">
+        <p className="kisSzoveg">Eszközkatalógus</p>
+        <h1>Eszközkatalógus</h1>
+      </header>
+
       <div className="MenuBar">
         <div className="SearchBar">
           <div className="SearchBarInner">

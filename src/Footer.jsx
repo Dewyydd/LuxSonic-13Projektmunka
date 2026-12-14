@@ -25,11 +25,11 @@ function Footer() {
           </div>
           <div>
             <h2>Közösségi média</h2>
-            <a href="#">Facebook</a>
-            <a href="#">Instagram</a>
-            <a href="#">YouTube</a>
-            <a href="#">TikTok</a>
-            <a href="#">LinkedIn</a>
+            <a href="https://facebook.com" target="blank">Facebook</a>
+            <a href="https://instagram.com" target="blank">Instagram</a>
+            <a href="https://youtube.com" target="blank">YouTube</a>
+            <a href="https://tiktok.com" target="blank">TikTok</a>
+            <a href="https://linkedin.com" target="blank">LinkedIn</a>
           </div>
           <div>
             <h2>Elérhetőség</h2>

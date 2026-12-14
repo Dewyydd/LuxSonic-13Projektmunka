@@ -10,6 +10,18 @@
   box-sizing: border-box;
 }
 
+.CatalogHeader {
+  width: 85%;
+  color: white;
+}
+
+.CatalogHeader h1 {
+  font-family: "Doppio One";
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+}
+
 .MenuBar {
   width: 85%;
   height: 6vh;
@@ -264,6 +276,10 @@
 
 @media (max-width: 768px) {
   .MenuBar {
+    width: 90%;
+  }
+
+  .CatalogHeader {
     width: 90%;
   }
 

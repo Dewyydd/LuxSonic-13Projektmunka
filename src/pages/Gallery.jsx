@@ -2,7 +2,37 @@ import { useRef, useState } from "react";
 import "../App.css";
 import "./Gallery.css";
 
+const kepek = [
+  {
+    src: "",
+    caption: "",
+    category: "",
+  },
+];
+
+const categories = ["Összes"];
+
+for (const kep of kepek) {
+  if (!categories.includes(kep.category)) {
+    categories.push(kep.category);
+  }
+}
+
 function Gallery() {
+  const [selectedCategory, setSelectedCategory] = useState("Összes");
+
+  let filteredKepek = [];
+
+  if (selectedCategory === "Összes") {
+    filteredKepek = kepek;
+  } else {
+    for (const kep of kepek) {
+      if (kep.category === selectedCategory) {
+        filteredKepek.push(kep);
+      }
+    }
+  }
+
   return (
     <main className="GalleryMain">
       <header className="GalleryHeader">
@@ -11,53 +41,28 @@ function Gallery() {
       </header>
 
       <div className="GalleryFilters" role="group" aria-label="Képek szűrése">
-        <button type="button" className="gomb gombLight">
-          TESZT
-        </button>
+        {categories.map((cat) => (
+          <button
+            key={cat}
+            type="button"
+            className={`gomb ${selectedCategory === cat ? "gombDark" : "gombLight"}`}
+            aria-pressed={selectedCategory === cat}
+            onClick={() => setSelectedCategory(cat)}
+          >
+            {cat}
+          </button>
+        ))}
       </div>
 
       <ul className="GalleryGrid">
-        <li>
-          <button type="button">
-            <img src="" alt="" loading="lazy" />
-            <span className="GalleryCaption"></span>
-          </button>
-        </li>
-
-        <li>
-          <button type="button">
-            <img src="" alt="" loading="lazy" />
-            <span className="GalleryCaption"></span>
-          </button>
-        </li>
-
-        <li>
-          <button type="button">
-            <img src="" alt="" loading="lazy" />
-            <span className="GalleryCaption"></span>
-          </button>
-        </li>
-
-        <li>
-          <button type="button">
-            <img src="" alt="" loading="lazy" />
-            <span className="GalleryCaption"></span>
-          </button>
-        </li>
-
-        <li>
-          <button type="button">
-            <img src="" alt="" loading="lazy" />
-            <span className="GalleryCaption"></span>
-          </button>
-        </li>
-
-        <li>
-          <button type="button">
-            <img src="" alt="" loading="lazy" />
-            <span className="GalleryCaption"></span>
-          </button>
-        </li>
+        {filteredKepek.map((kep) => (
+          <li key={kep.id}>
+            <button type="button">
+              <img src={kep.src} alt={kep.caption} loading="lazy" />
+              <span className="GalleryCaption">{kep.caption}</span>
+            </button>
+          </li>
+        ))}
       </ul>
     </main>
   );

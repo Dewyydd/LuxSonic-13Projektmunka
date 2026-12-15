@@ -19,7 +19,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="mainBody">
+      <section>
         <div className="koszontoCim">
           <h2>Fedezd fel az oldalunkat</h2>
         </div>

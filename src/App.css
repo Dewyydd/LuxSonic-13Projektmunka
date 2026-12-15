@@ -511,7 +511,7 @@ footer {
 .feature {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  margin: 8px 0;
+  margin: 8px 0 0 0;
   background: var(--stone);
 }
 .featureImg {

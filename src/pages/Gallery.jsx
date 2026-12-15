@@ -8,6 +8,31 @@ const kepek = [
     caption: "",
     category: "",
   },
+  {
+    src: "",
+    caption: "",
+    category: "",
+  },
+  {
+    src: "",
+    caption: "",
+    category: "",
+  },
+  {
+    src: "",
+    caption: "",
+    category: "",
+  },
+  {
+    src: "",
+    caption: "",
+    category: "",
+  },
+  {
+    src: "",
+    caption: "",
+    category: "",
+  },
 ];
 
 const categories = ["Összes"];

@@ -1,0 +1,15 @@
+.LanguageSwitcherContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.LanguageSwitcherContainer button {
+  text-align: center;
+}
+
+.LanguageSwitcherContainer .gomb[aria-pressed="true"] {
+  background: white;
+  color: var(--ink);
+}

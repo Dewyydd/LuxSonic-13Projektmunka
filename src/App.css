@@ -249,10 +249,6 @@ button {
   background-color: white;
 }
 
-#bottomNav {
-  display: none;
-}
-
 #mainNav.invertedNav svg {
   fill: black;
 }
@@ -587,52 +583,17 @@ footer {
     display: none;
   }
 
-  #bottomNav {
-    display: flex;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100vw;
-    height: 64px;
-    z-index: 2;
-    align-items: center;
-    justify-content: space-around;
-    background-color: white;
-  }
-
-  #bottomNav svg {
-    fill: black;
-  }
-
-  .bottomgomb {
-    flex: 1;
-    height: 85%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    text-decoration: none;
-  }
-
-  #hamburger,
-  #profileIcon {
-    display: none;
-  }
-
-  body {
-    padding-bottom: 64px;
-  }
-
   #mainNav {
     width: 100vw;
     left: 0;
     right: 0;
+    padding-right: 3.5%;
+    padding-left: 2%;
   }
 
   #mainNav > div {
     width: 100%;
     padding: 0 12px;
-    justify-content: center;
   }
 
   #websiteTitle {

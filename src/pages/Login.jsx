@@ -10,8 +10,6 @@ const providers = [
   { name: "Microsoft", Icon: FaMicrosoft },
 ];
 
-const hideBubble = (e) => e.preventDefault();
-
 function Login() {
   return (
     <main className="LoginMain">

@@ -42,7 +42,7 @@ function Navbar({ closeMenu }) {
           </Link>
         </li>
         <li>
-          <Link to="/profil" onClick={closeMenu}>
+          <Link to="/login" onClick={closeMenu}>
             Profil
           </Link>
         </li>

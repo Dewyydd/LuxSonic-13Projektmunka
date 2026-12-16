@@ -6,6 +6,7 @@ import Gallery from "./pages/Gallery";
 import Katalogus from "./pages/Katalogus";
 import Rendeles from "./pages/Rendeles";
 import Profil from "./pages/Profil";
+import Login from "./pages/Login";
 
 import "./App.css";
 import Footer from "./Footer";
@@ -49,13 +50,13 @@ function AppContent() {
         <Route path="/katalogus" element={<Katalogus />} />
         <Route path="/rendeles" element={<Rendeles />} />
         <Route path="/profil" element={<Profil />} />
+        <Route path="/login" element={<Login />} />
       </Routes>
 
       <Footer />
     </div>
   );
 }
-
 
 function App() {
   return (

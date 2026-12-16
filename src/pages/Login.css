@@ -1,0 +1,182 @@
+.LoginMain {
+  min-height: 100vh;
+  padding: 220px 7.5% 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  background-color: #3e4763;
+  color: white;
+}
+
+.LoginColumn {
+  background: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 0 10%;
+}
+
+.LoginColumn + .LoginColumn {
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.LoginColumn h1,
+.LoginColumn h2 {
+  font-family: "Doppio One";
+  font-weight: 400;
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.LoginColumn p {
+  font-weight: 300;
+}
+
+.LoginForm {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  margin-top: 48px;
+}
+
+.LoginForm > div {
+  width: 100%;
+}
+
+.LoginForm input:not([type="checkbox"]) {
+  width: 100%;
+  padding: 12px 0;
+  font: inherit;
+  font-weight: 300;
+  color: white;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  outline: none;
+}
+
+.LoginForm input::placeholder {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.LoginForm input:not([type="checkbox"]):focus {
+  border-bottom: 2px solid white;
+}
+
+.LoginError {
+  display: none;
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: #ffb4b4;
+}
+
+.LoginForm input:user-invalid {
+  border-bottom-color: #ffb4b4 !important;
+}
+
+.LoginForm input:user-invalid + .LoginError {
+  display: block;
+}
+
+.LoginOptions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-weight: 300;
+}
+
+.LoginOptions label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.LoginOptions input {
+  width: 22px;
+  height: 22px;
+  accent-color: white;
+}
+
+.LoginOptions a {
+  color: white;
+  font-size: 0.9rem;
+  text-underline-offset: 4px;
+}
+
+.LoginSubmit {
+  background: white;
+  color: var(--ink);
+  border-color: white;
+}
+
+.LoginSubmit:hover {
+  background: transparent;
+  color: white;
+}
+
+.LoginLegal {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.LoginLegal a {
+  color: white;
+  text-underline-offset: 4px;
+}
+
+.LoginSocial {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+}
+
+.LoginSocial .gomb {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 14px 0;
+  font-size: 1.4rem;
+}
+
+.LoginBenefits {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 48px 0 16px;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.LoginBenefits li {
+  display: flex;
+  gap: 16px;
+}
+
+.LoginBenefits li::before {
+  content: "\2713";
+}
+
+@media (max-width: 768px) {
+  .LoginMain {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding: 175px 5% 50px;
+  }
+
+  .LoginColumn {
+    padding: 0;
+  }
+
+  .LoginColumn + .LoginColumn {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    padding-top: 48px;
+  }
+}

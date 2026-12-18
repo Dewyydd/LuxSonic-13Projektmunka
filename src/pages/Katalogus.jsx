@@ -181,11 +181,11 @@ function Katalogus() {
   return (
     <main className="CatalogMain">
       <header className="CatalogHeader">
-        <p className="kisSzoveg">Eszközkatalógus</p>
+        <p className="kisSzoveg">Katalógus</p>
         <h1>Eszközkatalógus</h1>
       </header>
 
-      <div className="GalleryFilters" role="group" aria-label="Képek szűrése">
+      <div className="CatalogFilters" role="group" aria-label="Képek szűrése">
         {categories.map((cat) => (
           <button
             key={cat}

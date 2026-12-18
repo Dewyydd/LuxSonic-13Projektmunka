@@ -24,9 +24,12 @@ function Login() {
               placeholder="E-mail cím (kötelező)"
               aria-label="E-mail cím"
               autoComplete="email"
+              onInvalid={(e) => e.preventDefault()}
               required
             />
-            <span className="LoginError">Adj meg egy érvényes e-mail címet</span>
+            <span className="LoginError">
+              Adj meg egy érvényes e-mail címet
+            </span>
           </div>
           <div>
             <input
@@ -34,6 +37,7 @@ function Login() {
               placeholder="Jelszó (kötelező)"
               aria-label="Jelszó"
               autoComplete="current-password"
+              onInvalid={(e) => e.preventDefault()}
               required
             />
             <span className="LoginError">A jelszó megadása kötelező</span>

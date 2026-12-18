@@ -147,12 +147,12 @@ button {
   left: 0;
   box-sizing: border-box;
   margin: auto;
+  width: 100%;
+  min-height: 80px;
   padding-top: 0.5%;
   padding-bottom: 0.5%;
-  width: 100%;
-  min-height: 75px;
-  height: 16vh;
-  max-height: 150px;
+  height: 15vh;
+  max-height: 125px;
   gap: 2%;
   display: flex;
   align-items: center;
@@ -392,11 +392,15 @@ footer {
   text-align: center;
   margin: 5vh 0 1vh;
   line-height: 1;
+  -webkit-user-select: none;
+  user-select: none;
 }
 .copyright {
   text-align: center;
   font-size: 0.8rem;
   color: #888;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .footerLegal {

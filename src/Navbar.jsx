@@ -28,7 +28,7 @@ function Navbar({ closeMenu }) {
         </li>
         <li>
           <Link to="/katalogus" onClick={closeMenu}>
-            Eszközkatalógus
+            Katalógus
           </Link>
         </li>
         <li>

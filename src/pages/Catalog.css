@@ -104,6 +104,49 @@
   height: 65%;
 }
 
+.CatalogFilters {
+  width: 85%;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 10px;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.5) transparent;
+}
+
+.CatalogFilters::-webkit-scrollbar {
+  height: 6px;
+}
+
+.CatalogFilters::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.CatalogFilters::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 3px;
+}
+
+.CatalogFilters::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.CatalogFilters .gomb {
+  flex-shrink: 0;
+  white-space: nowrap;
+  scroll-snap-align: start;
+}
+
+.CatalogFilters .gomb[aria-pressed="true"] {
+  background: white;
+  color: var(--ink);
+}
+
 .CatalogContent {
   width: 85%;
   gap: 8px;
@@ -326,5 +369,16 @@
     height: auto;
     aspect-ratio: 16 / 10;
     align-self: stretch;
+  }
+
+  .CatalogFilters {
+    width: 90%;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  }
+
+  .CatalogFilters::-webkit-scrollbar {
+    display: none;
   }
 }

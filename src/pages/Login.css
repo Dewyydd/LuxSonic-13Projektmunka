@@ -1,6 +1,6 @@
 .LoginMain {
   min-height: 100vh;
-  padding: 175px 7.5% 80px;
+  padding: 200px 7.5% 80px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-content: start;

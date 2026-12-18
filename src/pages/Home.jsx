@@ -10,7 +10,7 @@ export default function Home() {
           </h1>
           <div className="underNavGombok">
             <a href="#katalogus" className="gomb gombLight">
-              Eszközkatalógus
+              Katalógus
             </a>
             <a href="#rendeles" className="gomb gombLight">
               Bérlés
@@ -30,7 +30,7 @@ export default function Home() {
               <img src="images/DSC1285.JPG" alt="Eszközkatalógus" />
             </div>
             <div className="tileFelirat">
-              <h3>Eszközkatalógus</h3>
+              <h3>Katalógus</h3>
               <p>
                 Teljes kínálatunk egy helyen, kategóriák és részletes adatok
                 szerint.

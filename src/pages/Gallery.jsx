@@ -6,32 +6,17 @@ const kepek = [
   {
     src: "",
     caption: "",
-    category: "",
+    category: "A",
   },
   {
     src: "",
     caption: "",
-    category: "",
+    category: "B",
   },
   {
     src: "",
     caption: "",
-    category: "",
-  },
-  {
-    src: "",
-    caption: "",
-    category: "",
-  },
-  {
-    src: "",
-    caption: "",
-    category: "",
-  },
-  {
-    src: "",
-    caption: "",
-    category: "",
+    category: "C",
   },
 ];
 

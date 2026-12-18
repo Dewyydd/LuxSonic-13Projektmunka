@@ -25,7 +25,6 @@ function Login() {
               aria-label="E-mail cím"
               autoComplete="email"
               required
-              onInvalid={hideBubble}
             />
             <span className="LoginError">Adj meg egy érvényes e-mail címet</span>
           </div>
@@ -36,7 +35,6 @@ function Login() {
               aria-label="Jelszó"
               autoComplete="current-password"
               required
-              onInvalid={hideBubble}
             />
             <span className="LoginError">A jelszó megadása kötelező</span>
           </div>

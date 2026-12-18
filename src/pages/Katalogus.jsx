@@ -135,6 +135,14 @@ const catalogItems = [
   },
 ];
 
+const categories = ["Összes"];
+
+for (const item of catalogItems) {
+  if (!categories.includes(item.category)) {
+    categories.push(item.category);
+  }
+}
+
 function CatalogItem(props) {
   return (
     <article className="CatalogItem">
@@ -164,6 +172,7 @@ function CatalogItem(props) {
 function Katalogus() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [tGrid, setTGrid] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState("Összes");
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -175,6 +184,20 @@ function Katalogus() {
         <p className="kisSzoveg">Eszközkatalógus</p>
         <h1>Eszközkatalógus</h1>
       </header>
+
+      <div className="GalleryFilters" role="group" aria-label="Képek szűrése">
+        {categories.map((cat) => (
+          <button
+            key={cat}
+            type="button"
+            className={`gomb ${selectedCategory === cat ? "gombDark" : "gombLight"}`}
+            aria-pressed={selectedCategory === cat}
+            onClick={() => setSelectedCategory(cat)}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
 
       <div className="MenuBar">
         <div className="SearchBar">

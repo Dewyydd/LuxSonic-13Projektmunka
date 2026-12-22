@@ -4,18 +4,18 @@ import "./Gallery.css";
 
 const kepek = [
   {
-    src: "",
-    caption: "",
+    src: "/images/DSC1285.JPG",
+    caption: "Kep A",
     category: "A",
   },
   {
-    src: "",
-    caption: "",
+    src: "/images/DSC1285.JPG",
+    caption: "Kep B",
     category: "B",
   },
   {
-    src: "",
-    caption: "",
+    src: "/images/DSC1285.JPG",
+    caption: "Kep C",
     category: "C",
   },
 ];

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "../App.css";
 import "./Catalog.css";
+import { FaSearchengin } from "react-icons/fa";
 
 const catalogItems = [
   {
@@ -173,10 +174,40 @@ function Katalogus() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [tGrid, setTGrid] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("Összes");
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
   }, [menuOpen]);
+
+  let filteredCatalogItems = [];
+
+  if (selectedCategory === "Összes") {
+    filteredCatalogItems = catalogItems;
+  } else {
+    for (const item of catalogItems) {
+      if (item.category === selectedCategory) {
+        filteredCatalogItems.push(item);
+      }
+    }
+  }
+
+  let FinalfilteredCatalogItems = [];
+
+  if (searchQuery === "") {
+    FinalfilteredCatalogItems = filteredCatalogItems;
+  } else {
+    for (const item of filteredCatalogItems) {
+      if (
+        item.name
+          .toLowerCase()
+          .trim()
+          .includes(searchQuery.toLowerCase().trim())
+      ) {
+        FinalfilteredCatalogItems.push(item);
+      }
+    }
+  }
 
   return (
     <main className="CatalogMain">
@@ -202,7 +233,13 @@ function Katalogus() {
       <div className="MenuBar">
         <div className="SearchBar">
           <div className="SearchBarInner">
-            <input type="text" placeholder="Keresés" />
+            <input
+              type="text"
+              placeholder="Keresés"
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+              }}
+            />
             <button>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -251,7 +288,7 @@ function Katalogus() {
       </div>
 
       <div className={`${tGrid ? "TileGridContent" : ""} CatalogContent`}>
-        {catalogItems.map((item) => (
+        {FinalfilteredCatalogItems.map((item) => (
           <CatalogItem
             key={item.id}
             imageUrl={item.imageUrl}

@@ -7,13 +7,13 @@ import Katalogus from "./pages/Katalogus";
 import Rendeles from "./pages/Rendeles";
 import Profil from "./pages/Profil";
 import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 import "./App.css";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
 import MainHeader from "./MainHeader";
 import Header from "./Header";
-
 
 function AppContent() {
   const location = useLocation();
@@ -51,6 +51,7 @@ function AppContent() {
         <Route path="/rendeles" element={<Rendeles />} />
         <Route path="/profil" element={<Profil />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
       </Routes>
 
       <Footer />

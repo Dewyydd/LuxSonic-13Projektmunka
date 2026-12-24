@@ -30,7 +30,7 @@ SET time_zone = "+00:00";
 CREATE TABLE `Eszkoz` (
   `Eszkoz_id` int NOT NULL,
   `Ekat_id` int NOT NULL,
-  `Nev` int NOT NULL,
+  `Nev` varchar(255) COLLATE utf8mb3_hungarian_ci NOT NULL,
   `Sorozatszam` int NOT NULL,
   `Leiras` varchar(1024) COLLATE utf8mb3_hungarian_ci NOT NULL,
   `Berletidij` int NOT NULL,
@@ -92,10 +92,10 @@ CREATE TABLE `Szamla` (
   `Afakulcs` int NOT NULL,
   `Kibocsato_neve` varchar(255) COLLATE utf8mb3_hungarian_ci NOT NULL,
   `Kibocsato_szekhelye` varchar(255) COLLATE utf8mb3_hungarian_ci NOT NULL,
-  `Kibocsato_adoszam` int NOT NULL,
+  `Kibocsato_adoszam` varchar(255) COLLATE utf8mb3_hungarian_ci NOT NULL,
   `Vevo_neve` varchar(255) COLLATE utf8mb3_hungarian_ci NOT NULL,
   `Vevo_cime` varchar(255) COLLATE utf8mb3_hungarian_ci NOT NULL,
-  `Vevo_adoszam` int NOT NULL,
+  `Vevo_adoszam` varchar(255) COLLATE utf8mb3_hungarian_ci NOT NULL,
   `Osszeg` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_hungarian_ci;
 
@@ -158,7 +158,8 @@ ALTER TABLE `Szamla`
 -- Indexes for table `Ugyfel`
 --
 ALTER TABLE `Ugyfel`
-  ADD PRIMARY KEY (`Ugyfel_id`);
+  ADD PRIMARY KEY (`Ugyfel_id`),
+  ADD UNIQUE KEY `uq_email` (`Email`);
 
 --
 -- AUTO_INCREMENT for dumped tables

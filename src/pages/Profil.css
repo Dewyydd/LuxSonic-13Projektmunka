@@ -1,0 +1,91 @@
+.LoginMain.ProfilMain {
+  background-color: #47633e;
+}
+
+/* above the mobile breakpoint only, so Login.css still stacks the columns on phones */
+@media (min-width: 769px) {
+  .LoginMain.ProfilMain {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .ProfilMain .LoginColumn {
+    padding: 0 8%;
+  }
+}
+
+.ProfilMain .LoginColumn {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.OrderList {
+  width: 100%;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.OrderItem {
+  background: white;
+  color: var(--ink);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.OrderTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.LoginColumn .OrderTop h2 {
+  font-size: 1.4rem;
+}
+
+.OrderStatus {
+  border: 1px solid var(--ink);
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.LoginColumn .OrderDate {
+  font-weight: 500;
+}
+
+.OrderDevices {
+  padding-left: 18px;
+  line-height: 1.6;
+}
+
+.OrderMeta {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.ProfilData {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.ProfilData div {
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.ProfilData dd {
+  margin-top: 4px;
+}
+
+.ProfilButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
